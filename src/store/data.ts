@@ -71,11 +71,14 @@ export function outputFor(id: string | null): string {
 }
 
 // Whether an item can show a given tab: only a previewable item (HTML/CSS) has a
-// Play tab, and only a console language has a Console Output tab - a framework or
-// HTML/CSS has no golden capture.
+// Play tab, only an item with a README has a Docs tab, and only a console language
+// has a Console Output tab - a framework or HTML/CSS has no golden capture.
 export function tabAvailableFor(item: Item | undefined, tab: TabId): boolean {
     if (!item) {
         return tab === "code";
+    }
+    if (tab === "docs") {
+        return !!item.readme;
     }
     if (tab === "preview") {
         return !!item.preview;
@@ -111,6 +114,107 @@ export function repoUrlFor(item: Item): string {
         return "";
     }
     return repository + "/tree/" + (DATA?.meta?.branch || "main") + "/" + repoFolder(item);
+}
+
+// GitHub's own URLs percent-encode the characters a path cannot carry: a space is
+// `%20`, `C++` is `C%2B%2B` and - the one that silently breaks a link rather than
+// merely looking untidy - `F#` is `F%23`, because a bare `#` turns everything after
+// it into a fragment.  A `/` between segments stays a separator.
+function encodeRepoPath(path: string): string {
+    return path
+        .split("/")
+        .map((segment) =>
+            segment
+                .split("")
+                .map((character) =>
+                    /[A-Za-z0-9\-._~]/.test(character) ? character : encodeURIComponent(character),
+                )
+                .join(""),
+        )
+        .join("/");
+}
+
+// A README may write its links percent-encoded, so each segment is decoded before
+// it is re-encoded; a stray `%` that is not an escape is kept as written.
+function decodePathSegment(segment: string): string {
+    try {
+        return decodeURIComponent(segment);
+    } catch {
+        return segment;
+    }
+}
+
+// Walk a relative path (`../csharp/README.md`) against the folder it was written in,
+// so what a README meant by it is what GitHub is asked for.
+function resolveRepoPath(folder: string, path: string): string {
+    const segments = folder.split("/");
+    for (const part of path.split("/")) {
+        if (part === "" || part === ".") {
+            continue;
+        }
+        if (part === "..") {
+            segments.pop();
+            continue;
+        }
+        segments.push(decodePathSegment(part));
+    }
+    return segments.join("/");
+}
+
+// `<repository>/blob/<branch>/<path>`, for a single file linked on GitHub - the
+// README the Docs tab renders.
+export function repoBlobUrl(path: string): string {
+    const repository = DATA?.meta?.repository;
+    if (!repository || !path) {
+        return "";
+    }
+    return repository + "/blob/" + (DATA?.meta?.branch || "main") + "/" + encodeRepoPath(path);
+}
+
+// The raw file behind a repository path, for an image a README embeds: the Docs tab
+// renders `banner.svg` beside the README, and GitHub serves it from raw where the
+// blob page would answer with HTML.
+export function rawUrlForRelative(folder: string, href: string): string {
+    const repository = DATA?.meta?.repository;
+    if (!repository || !folder) {
+        return "";
+    }
+    const target = resolveRepoPath(folder, href);
+    if (!target) {
+        return "";
+    }
+    return (
+        repository.replace("github.com", "raw.githubusercontent.com") + "/" +
+        (DATA?.meta?.branch || "main") + "/" + encodeRepoPath(target)
+    );
+}
+
+// A relative link inside a README, pointed at the file it names on GitHub.  The
+// READMEs link to each other and to the project's own files (`../../README.md`), and
+// those links mean nothing on the site: the Docs tab renders the README at the page's
+// own address, so a relative href would resolve against that and 404.  Resolving it
+// against the folder the README lives in is what the link meant in the first place.
+// "" leaves the link as the README wrote it (an absolute URL, or a fragment pointing
+// inside the same document).
+export function githubUrlForRelative(folder: string, href: string): string {
+    const repository = DATA?.meta?.repository;
+    if (!repository || !folder) {
+        return "";
+    }
+    const [path, fragment] = href.split("#", 2);
+    if (!path) {
+        return "";   // "#section": a jump inside the rendered README
+    }
+    const target = resolveRepoPath(folder, path);
+    if (!target) {
+        return "";
+    }
+    // A file is shown with `blob`, a directory with `tree` - the READMEs link to both.
+    const kind = /\.[a-z0-9]+$/i.test(target) ? "blob" : "tree";
+    return (
+        repository + "/" + kind + "/" + (DATA?.meta?.branch || "main") + "/" +
+        encodeRepoPath(target) + (fragment ? "#" + fragment : "")
+    );
 }
 
 // The repository root itself, behind the sidebar's GitHub mark - the same generated

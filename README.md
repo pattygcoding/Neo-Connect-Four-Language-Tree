@@ -178,7 +178,8 @@ tools/
   serve.py                  local preview server (Pages-style 404.html fallback)
 src/                        the showcase dashboard (Vue 3 + TypeScript)
   App.vue                   sidebar + detail panel layout
-  components/               sidebar, filters, header and the three views
+  components/               sidebar, filters, header and the four views
+  markdown.ts               the README subset the Docs tab renders
   store/                    generated data, selection, URL router, theme
   styles/app.css            palette tokens + the Tailwind entry point
 public/                     static files copied verbatim into the build
@@ -269,8 +270,8 @@ by ASCII digits. Whitespace around the token is stripped.
 
 `src/` is a Vue 3 + TypeScript app built by Vite: a fully client-side dashboard
 (no backend, no live compilers) with a sidebar of every implementation and a main
-panel whose tabs are **Source Code**, **Console Output** and — for the one
-browser-only implementation — **Play**. It also has a language search box,
+panel whose tabs are **Source Code**, **Docs**, **Console Output** and — for the
+one browser-only implementation — **Play**. It also has a language search box,
 category filters, and a selector for which pre-captured console scenario to
 display. Build and run it with npm:
 
@@ -322,10 +323,22 @@ npm run data                      # or: python tools/generate_dashboard.py
 
 That script scans `languages/*/connect_four.*` and `frameworks/*/` for source and
 reuses the verified captures in `tests/expected/` as the console output, then
-writes `public/dashboard-data.js`. Because the data is loaded with a `<script>`
+writes `public/dashboard-data.js`. It also carries each folder's `README.md`, which
+is what the **Docs** tab renders. Because the data is loaded with a `<script>`
 tag (not `fetch`) it stays out of the app bundle, needs no CORS, and Vite copies
 it into `dist/` unchanged. It is generated, so it is not tracked in git; a
 checkout that has not run the generator yet boots and says so instead of failing.
+
+The Docs tab shows that implementation's own README — what it is, its
+prerequisites, the exact build commands, the skills it demonstrates and where the
+full project lives — with the folder's banner above it and an `On GitHub` link
+beside the path. `src/markdown.ts` renders the README's small, regular subset of
+GitHub markdown (headings, prose, lists, tables, quotes and fenced code) with no
+markdown dependency, highlighting a fenced block through the same Prism grammar
+the Source tab uses. Relative links and the `banner.svg` a README embeds do not
+exist next to the page, so they are rewritten to the file they name in the
+repository (`blob`/`tree` for a link, the raw file for an image) and the address
+carries the tab, e.g. `/csharp?tab=docs`.
 
 To preview the **built** site the way GitHub Pages serves it:
 

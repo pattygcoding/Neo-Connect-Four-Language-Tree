@@ -1,4 +1,5 @@
 import { computed, reactive } from "vue";
+import type { ImageResolver, LinkResolver } from "../markdown";
 import type { Item, ModeId, TabId } from "../types";
 import * as data from "./data";
 
@@ -54,13 +55,13 @@ interface LocationState {
 function locationState(): LocationState {
     const tail = window.location.pathname.slice(APP_DIR.length).replace(/\/+$/, "");
     const parts = tail ? tail.split("/") : [];
-    const pathTab = parts.length === 2 && /^(code|output|preview)$/.test(parts[1]) ? parts[1] : "";
+    const pathTab = parts.length === 2 && /^(code|docs|output|preview)$/.test(parts[1]) ? parts[1] : "";
     const params = new URLSearchParams(window.location.search || "");
     const langId = data.knownLang(parts[0]) ? parts[0] : params.get("lang");
     const rawTab = pathTab || params.get("tab");
     return {
         langId: data.knownLang(langId) ? langId : null,
-        tab: rawTab === "output" || rawTab === "preview" ? rawTab : "code",
+        tab: rawTab === "output" || rawTab === "preview" || rawTab === "docs" ? rawTab : "code",
         scenarioId: params.get("scenario"),
         explicit: !!(pathTab || params.get("tab")),
     };
@@ -202,6 +203,36 @@ export const writtenIn = computed<string[]>(() =>
 export const showOutputTab = computed<boolean>(() => !frameworkSelected.value && !previewable.value);
 
 export const showPreviewTab = computed<boolean>(() => previewable.value);
+
+// The Docs tab renders the implementation's own README (languages/<id>/README.md,
+// frameworks/<id>/README.md), which the generator carries in the payload; an item
+// whose folder has no README shows no tab at all.
+export const showDocsTab = computed<boolean>(() => data.tabAvailableFor(currentItem.value, "docs"));
+
+export const docsText = computed<string>(() => currentItem.value?.readme ?? "");
+
+// The README's path, shown above it and linked on GitHub.
+export const docsPath = computed<string>(() =>
+    currentItem.value ? data.repoFolder(currentItem.value) + "/README.md" : "",
+);
+
+export const docsUrl = computed<string>(() =>
+    currentItem.value ? data.repoBlobUrl(data.repoFolder(currentItem.value) + "/README.md") : "",
+);
+
+// Relative links and images inside a rendered README - `../../README.md`, the
+// `banner.svg` beside it - resolved against the folder the README lives in, because
+// on this page they would otherwise resolve against the address bar, which holds no
+// such file.
+export const resolveDocLink = computed<LinkResolver>(() => {
+    const folder = currentItem.value ? data.repoFolder(currentItem.value) : "";
+    return (href: string) => data.githubUrlForRelative(folder, href);
+});
+
+export const resolveDocImage = computed<ImageResolver>(() => {
+    const folder = currentItem.value ? data.repoFolder(currentItem.value) : "";
+    return (src: string) => data.rawUrlForRelative(folder, src);
+});
 
 // The preview page lives in the repository (languages/htmlcss/), not in this app,
 // so its URL is built from the directory the dashboard is served from.

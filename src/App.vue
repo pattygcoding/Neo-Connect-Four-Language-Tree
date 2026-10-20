@@ -3,6 +3,7 @@ import { onBeforeUnmount, onMounted } from "vue";
 import AppSidebar from "./components/AppSidebar.vue";
 import ConsoleView from "./components/ConsoleView.vue";
 import DetailHeader from "./components/DetailHeader.vue";
+import DocsView from "./components/DocsView.vue";
 import EmptyState from "./components/EmptyState.vue";
 import PreviewView from "./components/PreviewView.vue";
 import SourceView from "./components/SourceView.vue";
@@ -53,6 +54,7 @@ onBeforeUnmount(() => {
         <main class="flex-1 overflow-hidden p-3 sm:p-6 flex flex-col">
             <template v-if="hasData">
                 <SourceView v-if="state.tab === 'code'" />
+                <DocsView v-else-if="state.tab === 'docs'" />
                 <PreviewView v-else-if="state.tab === 'preview'" />
                 <ConsoleView v-else />
             </template>
