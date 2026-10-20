@@ -2,7 +2,7 @@
 import { computed } from "vue";
 import type { TabId } from "../types";
 import { languageTag, scenarios } from "../store/data";
-import { currentItem, repoFolderName, repoUrl, selectScenario, showOutputTab, showPreviewTab, state, switchTab, toggleSidebar, writtenIn } from "../store/session";
+import { currentItem, repoFolderName, repoUrl, selectScenario, showDocsTab, showOutputTab, showPreviewTab, state, switchTab, toggleSidebar, writtenIn } from "../store/session";
 import { toggleTheme } from "../store/theme";
 
 const title = computed<string>(() =>
@@ -16,8 +16,8 @@ const repoLabel = computed<string>(() =>
 );
 
 // The active tab keeps its filled look; the others stay muted.  A tab an item cannot
-// show is not rendered at all (a framework has no console capture, and a browser-only
-// language opens on its live board).
+// show is not rendered at all (a framework has no console capture, a browser-only
+// language opens on its live board, and a folder with no README has no Docs tab).
 function tabClass(tab: TabId): string {
     return "px-4 py-1.5 rounded text-sm font-medium transition " +
         (state.tab === tab ? "bg-mint-400 text-on-accent" : "text-fg-muted hover:text-fg");
@@ -67,8 +67,13 @@ function onScenarioChange(event: Event): void {
                     <option v-for="scenario in scenarios()" :key="scenario.id" :value="scenario.id">{{ scenario.label }}</option>
                 </select>
             </label>
-            <div class="flex space-x-1 bg-ink-900 border border-line/5 p-1 rounded-md">
+            <!-- The tab bar wraps rather than overflowing: an item can offer three tabs
+                 (Source Code, Docs and its console capture), and `body` clips, so a
+                 bar wider than the screen would put its last tab out of reach.
+                 `gap-1` spaces a wrapped row too, where `space-x-1` would not. -->
+            <div class="flex flex-wrap gap-1 bg-ink-900 border border-line/5 p-1 rounded-md">
                 <button type="button" @click="switchTab('code')" :class="tabClass('code')">Source Code</button>
+                <button v-if="showDocsTab" type="button" @click="switchTab('docs')" :class="tabClass('docs')">Docs</button>
                 <button v-if="showPreviewTab" type="button" @click="switchTab('preview')" :class="tabClass('preview')">Play</button>
                 <button v-if="showOutputTab" type="button" @click="switchTab('output')" :class="tabClass('output')">Console Output</button>
             </div>

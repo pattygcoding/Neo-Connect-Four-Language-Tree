@@ -32,7 +32,7 @@
         (function () {
             var parts = window.location.pathname.replace(/\/+$/, "").split("/");
             var last = parts.pop() || "";
-            var tab = last === "output" || last === "code" || last === "preview" ? last : "";
+            var tab = last === "output" || last === "code" || last === "docs" || last === "preview" ? last : "";
             if (tab) { last = parts.pop() || ""; }
             // A language id is a bare slug (its directory name).  Anything else — a missing
             // .html, a directory — is junk, so drop one more level and keep climbing

@@ -521,7 +521,9 @@ index.html             Vite entry: head metadata, the data <script>, mount point
 src/main.ts            mounts App.vue, clears the 404 hop counter, sets up theme/Prism
 src/App.vue            layout + the outside-click/Escape listeners
 src/components/        AppSidebar, FacetDropdown, ItemList, DetailHeader,
-                       SourceView, ConsoleView, PreviewView, EmptyState
+                       SourceView, DocsView, ConsoleView, PreviewView, EmptyState,
+                       MarkdownView, MarkdownCode
+src/markdown.ts        the README subset the Docs tab renders (no dependency)
 src/store/data.ts      reads window.CONNECT_FOUR_DATA and answers lookups over it
 src/store/session.ts   the reactive selection, the URL router and the three facets
 src/store/theme.ts     the dark/light toggle and the Prism stylesheet swap
@@ -536,7 +538,8 @@ share one shape, so everything downstream reads `allItems()`, and a language nee
 no extra step: the id in `languages/<id>/` becomes its path automatically.
 
 Every implementation is addressable at `/<language-id>` (`/ada`, `/c`,
-`/objectivec`), with `?tab=output&scenario=<id>` for the console view. The site
+`/objectivec`), with `?tab=docs` for its README and `?tab=output&scenario=<id>`
+for the console view. The site
 root opens the C# implementation — the fallback id is `DEFAULT_LANG_ID` in
 `src/store/data.ts`, and `defaultLangId()` degrades to the first language in the
 data if that id is absent — and the sidebar renders real `<a href>` links, so the
@@ -551,6 +554,22 @@ with the refused-write fallback in `syncUrl` as a backstop. Never drop that
 fallback: it is what keeps older links and the `404.html` shim working. The app is
 an ES module bundle now, so a `file://` document cannot run it at all — `npm
 start`, `npm run preview` and `tools/serve.py` are the ways to look at it.
+
+The `Docs` tab renders the implementation's own README (`languages/<id>/README.md`,
+`frameworks/<id>/README.md`), which the generator carries as `readme` on the item —
+so a folder with no README simply shows no tab. `src/markdown.ts` turns the README's
+small, regular subset of GitHub markdown (headings, prose, lists, quotes, tables,
+the banner `<img>`, fenced code) into blocks and `MarkdownView`/`MarkdownCode` render
+them, highlighting a fenced block through the same `highlightCode()` the Source tab
+uses; a static showcase therefore needs **no markdown dependency**. Two details are
+deliberate: links and images are matched on the raw text *before* anything is escaped
+or split, because a label is routinely a code span
+(`` [`tests/inputs/`](../../tests/inputs) ``) that a fragment-at-a-time pass would
+break in half; and a relative `href`/`src` is resolved against the folder the README
+lives in (`repoBlobUrl`/`githubUrlForRelative`/`rawUrlForRelative` in
+`src/store/data.ts`), because on the site there is no such file next to the page —
+a link becomes `blob`/`tree`, an image the raw file. Both resolvers are injected from
+`session.ts` (`resolveDocLink`/`resolveDocImage`), so the parser stays pure.
 
 The sidebar header also carries a `Languages` / `Frameworks` pill that swaps the
 list's source. `state.mode` picks between `data.languages()` and

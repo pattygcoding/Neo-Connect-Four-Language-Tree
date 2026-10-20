@@ -23,6 +23,10 @@ declare global {
     }
 }
 
+// The class the payload gives text that has no grammar at all: the console
+// captures and the `text` fenced blocks in an implementation's README.
+export const PLAIN = "language-none";
+
 export function configurePrism(): void {
     const autoloader = window.Prism?.plugins?.autoloader;
     if (autoloader) {
@@ -31,11 +35,12 @@ export function configurePrism(): void {
 }
 
 // Resolve to highlighted markup for `code`.  A grammar that Prism does not know
-// (the `language-none` used for the console capture, or a language whose component
-// the CDN lacks) leaves the code as escaped plain text, exactly as before.
+// (the `language-none` used for the console capture and a README's plain `text`
+// block, or a language whose component the CDN lacks) leaves the code as escaped
+// plain text, exactly as before.
 export async function highlightCode(code: string, prismClass: string): Promise<string> {
     const prism = window.Prism;
-    if (!prism) {
+    if (!prism || prismClass === PLAIN) {
         return escapeHtml(code);
     }
     const language = prismClass.replace(/^language-/, "");
@@ -52,6 +57,6 @@ export async function highlightCode(code: string, prismClass: string): Promise<s
     return grammar ? prism.highlight(code, grammar, language) : escapeHtml(code);
 }
 
-function escapeHtml(text: string): string {
+export function escapeHtml(text: string): string {
     return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }

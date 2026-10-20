@@ -1321,6 +1321,18 @@ def read_text(path: Path) -> str:
     return path.read_text(encoding="utf-8").replace("\r\n", "\n").replace("\r", "\n")
 
 
+def read_readme(directory: Path) -> str:
+    """The ``README.md`` beside an implementation, or ``""`` when it has none.
+
+    The dashboard's Docs tab renders it, so the text travels with the data.  These
+    READMEs are generated documentation (``tools/generate_language_readmes.py`` for a
+    language, hand-written for a framework), never a hand-edited protocol file, so
+    reading them here keeps the panel in step with the folder.
+    """
+    path = directory / "README.md"
+    return read_text(path) if path.is_file() else ""
+
+
 def git_output(*args: str) -> str:
     """Run a read-only git command in the repository; "" when git is unavailable."""
     try:
@@ -1412,6 +1424,7 @@ def discover_languages() -> list[dict]:
             "prism": prism,
             "file": source.relative_to(ROOT).as_posix(),
             "code": read_text(source),
+            "readme": read_readme(directory),
         }
         interactive = INTERACTIVE_LANGUAGES.get(key)
         if interactive:
@@ -1463,6 +1476,7 @@ def discover_frameworks() -> list[dict]:
                 "stack": FRAMEWORK_STACKS.get(key, ""),
                 "languages": FRAMEWORK_LANGUAGES.get(key, []),
                 "code": read_text(highlight),
+                "readme": read_readme(directory),
             }
         )
     found.sort(key=lambda item: item["name"].lower())

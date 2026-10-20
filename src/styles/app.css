@@ -158,3 +158,42 @@ pre.cf-code code[class*="language-"] {
     line-height: inherit !important;
     background: transparent !important;
 }
+
+/* A fenced block inside an implementation's README (the Docs tab): highlighted like
+   the Source tab, but boxed to its own panel so prose and code stay distinguishable. */
+pre.cf-docs-code {
+    margin: 0 !important;
+    padding: 0.75rem 1rem !important;
+    background: rgb(var(--ink-950)) !important;
+    font-family: "JetBrains Mono", ui-monospace, monospace !important;
+    line-height: 1.6 !important;
+}
+pre.cf-docs-code code[class*="language-"] {
+    font-family: inherit !important;
+    font-size: inherit !important;
+    line-height: inherit !important;
+    background: transparent !important;
+}
+
+/* Inline code, strong text and the banner image inside a rendered README. */
+.cf-docs code {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.92em;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(148, 163, 184, 0.14);
+    color: rgb(var(--fg-strong));
+}
+html[data-theme="light"] .cf-docs code {
+    background: rgba(15, 23, 34, 0.06);
+}
+.cf-docs strong {
+    color: rgb(var(--fg-strong));
+    font-weight: 600;
+}
+/* A README's banner is 1200px wide; keep it inside the panel without distorting it. */
+.cf-docs-image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}

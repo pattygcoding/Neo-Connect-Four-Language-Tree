@@ -3,7 +3,7 @@
 // framework only adds the extra fields the Frameworks facets and its banner need -
 // so every renderer can stay unaware of which list an item came from.
 
-export type TabId = "code" | "preview" | "output";
+export type TabId = "code" | "docs" | "preview" | "output";
 
 export type ModeId = "languages" | "frameworks";
 
@@ -27,6 +27,8 @@ export interface Item {
     /** The source path shown above the code and linked on GitHub. */
     file: string;
     code: string;
+    /** The folder's README.md, rendered on the Docs tab. Empty when it has none. */
+    readme?: string;
     /** Frameworks: the folder to link on GitHub, since only one file is shown. */
     folder?: string;
     /** The sentence above the code; `{link}` becomes the whole-project anchor. */
