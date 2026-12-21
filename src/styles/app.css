@@ -60,9 +60,6 @@ html[data-theme="light"] {
 
 body {
     background-color: rgb(var(--ink-950));
-    background-image:
-        radial-gradient(1100px 520px at 78% -8%, var(--glow-a), transparent 65%),
-        radial-gradient(900px 480px at 8% 108%, var(--glow-b), transparent 70%);
     /* Full viewport height.  `dvh` tracks the mobile browser's dynamic toolbar so
        the layout is not cropped; `vh` is the fallback.  The page itself never
        scrolls - the sidebar list, the code panel and the console capture do. */
