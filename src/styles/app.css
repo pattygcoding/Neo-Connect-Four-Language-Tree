@@ -105,15 +105,10 @@ pre code { white-space: pre; }
     letter-spacing: 0.02em;
     text-transform: none;
     padding: 1px 6px;
-    border-radius: 9999px;
-    color: #7dd3fc;
-    background: rgba(56, 189, 248, 0.15);
-    border: 1px solid rgba(56, 189, 248, 0.35);
-}
-html[data-theme="light"] .lang-tag {
-    color: #0369a1;
-    background: rgba(14, 165, 233, 0.12);
-    border-color: rgba(14, 165, 233, 0.4);
+    border-radius: 6px;
+    color: rgb(var(--fg-soft));
+    background: rgb(var(--ink-800));
+    border: 1px solid rgb(var(--line) / 0.12);
 }
 
 /* The filter menus cap their height and scroll, so the 90-odd frameworks never run

@@ -45,10 +45,10 @@ const drawerClass = computed<string>(() =>
                  the multi-file apps beside them.  The list swaps between the two
                  without touching the address, which only ever names an item. -->
             <div role="tablist" aria-label="Browse languages or frameworks"
-                 class="flex gap-1 mt-4 p-1 rounded-full bg-ink-950 border border-line/10">
+                 class="flex gap-1 mt-4 p-1 rounded-lg bg-ink-950 border border-line/10">
                 <button v-for="mode in MODES" :key="mode" type="button" role="tab"
                         :aria-selected="state.mode === mode" @click="setMode(mode)"
-                        :class="['flex-1 micro px-3 py-1.5 rounded-full transition',
+                        :class="['flex-1 micro px-3 py-1.5 rounded-md transition',
                                  state.mode === mode ? 'bg-mint-400 text-on-accent' : 'text-fg-muted hover:text-fg']">
                     {{ mode === "languages" ? "Languages" : "Frameworks" }}
                 </button>
