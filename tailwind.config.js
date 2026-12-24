@@ -1,5 +1,5 @@
 // Design tokens mirrored from patrickgoodwin.dev: a navy canvas, a mint accent,
-// Geologica for text and Spline Sans Mono for technical labels.  This is the config the
+// Geologica for text and Geologica for all text (mono only for code) for technical labels.  This is the config the
 // page shipped inline for the Tailwind Play CDN, moved here so the stylesheet is
 // built instead of compiled in the browser - the palette, the class names and the
 // rendered result are unchanged.  Every colour resolves to a CSS variable declared
@@ -39,7 +39,7 @@ export default {
             },
             fontFamily: {
                 sans: ["Geologica", "ui-sans-serif", "system-ui", "sans-serif"],
-                mono: ['"Spline Sans Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
+                mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
             },
         },
     },
