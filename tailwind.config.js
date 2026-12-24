@@ -1,5 +1,5 @@
 // Design tokens mirrored from patrickgoodwin.dev: a navy canvas, a mint accent,
-// IBM Plex Sans for text and IBM Plex Mono for technical labels.  This is the config the
+// Geologica for text and Spline Sans Mono for technical labels.  This is the config the
 // page shipped inline for the Tailwind Play CDN, moved here so the stylesheet is
 // built instead of compiled in the browser - the palette, the class names and the
 // rendered result are unchanged.  Every colour resolves to a CSS variable declared
@@ -38,8 +38,8 @@ export default {
                 line: "rgb(var(--line) / <alpha-value>)",
             },
             fontFamily: {
-                sans: ["IBM Plex Sans", "ui-sans-serif", "system-ui", "sans-serif"],
-                mono: ['"IBM Plex Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
+                sans: ["Geologica", "ui-sans-serif", "system-ui", "sans-serif"],
+                mono: ['"Spline Sans Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
             },
         },
     },
