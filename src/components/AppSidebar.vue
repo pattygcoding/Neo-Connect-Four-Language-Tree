@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import { computed } from "vue";
+import { DATA } from "../store/data";
 import { categoryOptions, facetsApply, languageOptions, searchPlaceholder, setFacet, setMode, setQuery, stackOptions, state, closeSidebar } from "../store/session";
 import FacetDropdown from "./FacetDropdown.vue";
 import ItemList from "./ItemList.vue";
 
 const MODES = ["languages", "frameworks"] as const;
+const languageCount = DATA?.meta?.languageCount || DATA?.languages?.length || 0;
+const frameworkCount = DATA?.meta?.frameworkCount || DATA?.frameworks?.length || 0;
 
 const drawerClass = computed<string>(() =>
     state.sidebarOpen ? "translate-x-0" : "-translate-x-full",
@@ -16,7 +19,7 @@ const drawerClass = computed<string>(() =>
            :class="['fixed bottom-0 left-0 top-14 z-40 flex w-[286px] max-w-[86vw] shrink-0 flex-col border-r border-line/10 bg-ink-900 transition-transform duration-200 ease-out lg:static lg:z-auto lg:top-auto lg:w-[286px] lg:max-w-none lg:translate-x-0',
                     drawerClass]">
         <div class="flex items-center justify-between border-b border-line/10 px-3 py-2.5 lg:hidden">
-            <span class="text-xs font-medium text-fg-soft">Browse implementations</span>
+            <span class="text-[11px] font-medium text-fg-soft">Browse {{ languageCount }} languages · {{ frameworkCount }} frameworks</span>
             <button type="button" @click="closeSidebar()" aria-label="Close navigation"
                     class="flex h-11 w-11 items-center justify-center rounded-md border border-line/10 bg-ink-950 text-fg-muted hover:text-accent">
                 <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-12 12" /><path d="M6 6l12 12" /></svg>

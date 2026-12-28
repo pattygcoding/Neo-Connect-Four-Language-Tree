@@ -180,15 +180,15 @@ function openPlay(): void {
             </aside>
         </div>
 
-        <footer class="flex h-[60px] shrink-0 items-center gap-2 border-t border-line/10 bg-ink-900 px-3 lg:hidden">
+        <footer class="flex h-[68px] shrink-0 items-center gap-2 border-t border-line/10 bg-ink-900 px-3 lg:hidden">
             <button type="button" @click="toggleSidebar()"
-                    class="flex h-11 flex-1 items-center justify-center gap-1.5 rounded-md border border-line/10 bg-ink-950 text-xs font-medium text-fg-soft transition hover:border-accent/40 hover:text-accent">
-                Browse <span class="font-normal text-fg-dim">{{ languageCount }} languages</span>
+                    class="flex h-12 min-w-0 flex-1 items-center justify-center rounded-md bg-mint-400 px-2 text-center text-[11px] font-semibold leading-tight text-on-accent transition hover:bg-mint-500">
+                Browse {{ languageCount }} languages · {{ frameworkCount }} frameworks
             </button>
-            <button type="button" @click="openPlay()"
-                    class="flex h-11 flex-1 items-center justify-center gap-2 rounded-md border border-line/10 bg-ink-950 text-xs font-medium text-fg-soft transition hover:border-accent/40 hover:text-accent">
+            <button type="button" @click="openPlay()" title="Play the HTML/CSS board" aria-label="Play the HTML/CSS board"
+                    class="flex h-12 shrink-0 items-center justify-center gap-1.5 rounded-md border border-line/10 bg-ink-950 px-2.5 text-xs font-medium text-fg-soft transition hover:border-accent/40 hover:text-accent">
                 <img src="/board-preview.png" alt="" class="h-7 w-8 rounded-sm" width="32" height="28">
-                <span>HTML/CSS board</span>
+                <span>HTML/CSS</span>
             </button>
         </footer>
     </div>
