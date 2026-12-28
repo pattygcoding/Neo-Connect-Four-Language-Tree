@@ -5,6 +5,9 @@ import type { Item } from "../types";
 import { listMessage, selectLanguage, state, stateUrl, visibleItems } from "../store/session";
 
 const groups = computed<{ name: string; items: Item[] }[]>(() => {
+    if (state.sortMode === "alpha") {
+        return [{ name: "", items: [...visibleItems.value].sort((a, b) => a.name.localeCompare(b.name)) }];
+    }
     const byCategory: Record<string, Item[]> = {};
     for (const item of visibleItems.value) {
         const name = item.category || "Other";
@@ -39,7 +42,7 @@ function onSelect(event: MouseEvent, id: string): void {
     <nav class="min-h-0 flex-1 overflow-y-auto px-1.5 pb-3" aria-label="Implementations">
         <p v-if="visibleItems.length === 0" class="micro px-3 py-2 text-fg-dim">{{ listMessage }}</p>
         <template v-else v-for="group in groups" :key="group.name">
-            <div class="flex items-baseline justify-between px-2.5 pb-1 pt-3 text-[10px] leading-4 text-fg-dim">
+            <div v-if="group.name" class="flex items-baseline justify-between px-2.5 pb-1 pt-3 text-[10px] leading-4 text-fg-dim">
                 <span class="font-medium text-fg-muted">{{ group.name }}</span>
                 <span class="tabular-nums">{{ group.items.length }}</span>
             </div>

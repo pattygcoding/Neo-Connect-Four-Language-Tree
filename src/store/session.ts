@@ -1,6 +1,6 @@
 import { computed, reactive } from "vue";
 import type { ImageResolver, LinkResolver } from "../markdown";
-import type { Item, ModeId, TabId } from "../types";
+import type { Item, ModeId, SortMode, TabId } from "../types";
 import * as data from "./data";
 
 export type MenuId = "category" | "stack" | "language";
@@ -129,6 +129,9 @@ export const state = reactive({
     stack: "All",
     language: "All",
     mode: "languages" as ModeId,
+    sortMode: "category" as SortMode,
+    /** The landing page at the site root. */
+    home: false,
     /** The mobile drawer: a slide-in sidebar below `lg`. */
     sidebarOpen: false,
     /** The one filter dropdown allowed open at a time. */
@@ -320,6 +323,10 @@ export function setFacet(facet: MenuId, value: string): void {
     state[facet] = value;
 }
 
+export function setSortMode(mode: SortMode): void {
+    state.sortMode = mode;
+}
+
 export function setMode(mode: ModeId): void {
     if (mode === state.mode) {
         return;
@@ -423,7 +430,15 @@ export function initSession(): void {
     if (!data.hasData) {
         return;
     }
+    const params = new URLSearchParams(window.location.search || "");
+    const tail = window.location.pathname.slice(APP_DIR.length).replace(/\/+$/, "");
+    if ((tail === "" || tail === "index.html") && !params.has("lang")) {
+        state.home = true;
+        state.langId = null;
+        return;
+    }
     const target = locationState();
+    state.home = false;
     state.langId = target.langId ?? data.defaultLangId();
     syncMode();
     applyingHistory = true;
@@ -436,3 +451,5 @@ export function initSession(): void {
 }
 
 
+
+export const entryUrl = computed<string>(() => { const id = data.defaultLangId() ?? ""; return stateUrl(id, data.defaultTabFor(id), null); });

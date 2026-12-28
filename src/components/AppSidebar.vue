@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { DATA } from "../store/data";
-import { categoryOptions, facetsApply, languageOptions, searchPlaceholder, setFacet, setMode, setQuery, stackOptions, state, closeSidebar } from "../store/session";
+import { categoryOptions, facetsApply, languageOptions, searchPlaceholder, setFacet, setMode, setQuery, setSortMode, stackOptions, state, closeSidebar } from "../store/session";
 import FacetDropdown from "./FacetDropdown.vue";
 import ItemList from "./ItemList.vue";
 
@@ -38,6 +38,15 @@ const drawerClass = computed<string>(() =>
                                  state.mode === mode ? 'bg-mint-400 font-semibold text-on-accent' : 'text-fg-muted hover:text-fg']">
                     {{ mode === "languages" ? "Languages" : "Frameworks" }}
                 </button>
+            </div>
+            <div class="flex items-center gap-2">
+                <p class="micro w-[4.25rem] shrink-0 text-fg-dim">Sort</p>
+                <div role="tablist" aria-label="Sort directory" class="flex flex-1 gap-1 rounded-md border border-line/10 bg-ink-950 p-1">
+                    <button type="button" role="tab" :aria-selected="state.sortMode === 'category'" @click="setSortMode('category')"
+                            :class="['min-h-11 flex-1 rounded px-2 py-1.5 text-[11px] transition lg:min-h-0', state.sortMode === 'category' ? 'bg-mint-400 font-semibold text-on-accent' : 'text-fg-muted hover:text-fg']">Category</button>
+                    <button type="button" role="tab" :aria-selected="state.sortMode === 'alpha'" @click="setSortMode('alpha')"
+                            :class="['min-h-11 flex-1 rounded px-2 py-1.5 text-[11px] transition lg:min-h-0', state.sortMode === 'alpha' ? 'bg-mint-400 font-semibold text-on-accent' : 'text-fg-muted hover:text-fg']">A to Z</button>
+                </div>
             </div>
             <div class="flex items-center gap-2">
                 <p class="micro w-[4.25rem] shrink-0 text-fg-dim">Category</p>

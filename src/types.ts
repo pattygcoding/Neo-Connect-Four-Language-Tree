@@ -7,6 +7,8 @@ export type TabId = "code" | "docs" | "preview" | "output";
 
 export type ModeId = "languages" | "frameworks";
 
+export type SortMode = "category" | "alpha";
+
 export interface Scenario {
     id: string;
     label: string;

@@ -2,6 +2,7 @@
 import { onBeforeUnmount, onMounted } from "vue";
 import AppSidebar from "./components/AppSidebar.vue";
 import AppTopbar from "./components/AppTopbar.vue";
+import HomePage from "./components/HomePage.vue";
 import Workspace from "./components/Workspace.vue";
 import { closeMenus, closeSidebar, state } from "./store/session";
 
@@ -34,7 +35,8 @@ onBeforeUnmount(() => {
 <template>
     <div class="flex h-full w-full flex-col overflow-hidden">
         <AppTopbar />
-        <div class="flex min-h-0 flex-1 overflow-hidden">
+        <HomePage v-if="state.home" />
+        <div v-else class="flex min-h-0 flex-1 overflow-hidden">
             <!-- Scrim behind the mobile sidebar drawer -->
             <div :class="['fixed inset-0 top-14 z-30 bg-ink-950/60 lg:hidden',
                           state.sidebarOpen ? '' : 'hidden']"

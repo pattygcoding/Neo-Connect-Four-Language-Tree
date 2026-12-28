@@ -520,7 +520,7 @@ language, category) for a new language, extend `LANGUAGE_INFO` in the generator.
 index.html             Vite entry: head metadata, the data <script>, mount point
 src/main.ts            mounts App.vue, clears the 404 hop counter, sets up theme/Prism
 src/App.vue            layout + the outside-click/Escape listeners
-src/components/        AppTopbar, AppSidebar, Workspace, FacetDropdown, ItemList,
+src/components/        AppTopbar, HomePage, AppSidebar, Workspace, FacetDropdown, ItemList,
                        SourceView, DocsView, ConsoleView, PreviewView, EmptyState,
                        MarkdownView, MarkdownCode
 src/markdown.ts        the README subset the Docs tab renders (no dependency)
