@@ -520,7 +520,7 @@ language, category) for a new language, extend `LANGUAGE_INFO` in the generator.
 index.html             Vite entry: head metadata, the data <script>, mount point
 src/main.ts            mounts App.vue, clears the 404 hop counter, sets up theme/Prism
 src/App.vue            layout + the outside-click/Escape listeners
-src/components/        AppSidebar, FacetDropdown, ItemList, DetailHeader,
+src/components/        AppTopbar, AppSidebar, Workspace, FacetDropdown, ItemList,
                        SourceView, DocsView, ConsoleView, PreviewView, EmptyState,
                        MarkdownView, MarkdownCode
 src/markdown.ts        the README subset the Docs tab renders (no dependency)
@@ -674,9 +674,9 @@ fine. The dev server (`npm start`) reaches the same place by rewriting unknown
 paths to `index.html`, and `npm run preview` serves the built files with no
 fallback at all.
 
-The visual design deliberately mirrors the author's portfolio: a navy canvas
-(`#05070c` dark / `#f4f6f5` light), a mint accent, Inter for text and JetBrains
-Mono for the small uppercase tracking-wide labels.
+The visual design mirrors the author's portfolio: a navy canvas
+(`#05070c` dark / `#f4f6f5` light), a mint accent, Geologica for all UI text
+and the platform mono stack only for code.
 
 The palette lives in CSS variables declared in `src/styles/app.css` (`:root` =
 dark, `html[data-theme="light"]` = light), and the Tailwind theme in

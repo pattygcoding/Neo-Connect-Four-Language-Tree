@@ -26,6 +26,7 @@ export default {
                     600: "#4fb894",
                 },
                 accent: "rgb(var(--accent) / <alpha-value>)",
+                danger: "rgb(var(--danger) / <alpha-value>)",
                 "on-accent": "#05070c",
                 fg: "rgb(var(--fg) / <alpha-value>)",
                 "fg-strong": "rgb(var(--fg-strong) / <alpha-value>)",

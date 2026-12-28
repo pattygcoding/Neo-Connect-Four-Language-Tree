@@ -32,12 +32,12 @@ function pick(value: string): void {
 <template>
     <div class="relative flex-1 min-w-0">
         <button type="button" aria-haspopup="listbox" :aria-expanded="open" @click.stop="toggleMenu(id)"
-                class="w-full flex items-center justify-between gap-2 micro bg-ink-950 border border-line/10 rounded-md px-2 py-1.5 text-fg-soft hover:border-line/20 focus:outline-none focus:border-accent/60 transition">
+                class="min-h-11 w-full flex items-center justify-between gap-2 micro bg-ink-950 border border-line/10 rounded-md px-2 py-1.5 lg:min-h-0 text-fg-soft hover:border-line/20 focus:outline-none focus:border-accent/60 transition">
             <span class="truncate">{{ currentLabel }}</span>
             <svg class="shrink-0 opacity-60" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6" /></svg>
         </button>
         <div role="listbox" @click.stop
-             :class="['absolute left-0 right-0 z-50 mt-1 py-1 max-h-56 overflow-y-auto menu-scroll rounded-md bg-ink-900 border border-line/10 shadow-xl',
+             :class="['absolute left-0 right-0 z-50 mt-1 py-1 max-h-56 overflow-y-auto menu-scroll rounded-md bg-ink-900 border border-line/10',
                       open ? '' : 'hidden']">
             <button v-for="option in options" :key="option.value" type="button" role="option"
                     :aria-selected="option.value === current"
